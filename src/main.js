@@ -140,19 +140,29 @@ console.log('Hex Decoded:', hexDecoded)
  */
 
 function safeDecodeFromBase64(base64String) {
-  // code here
+  const base64Pattern = /^(?:[A-Za-z0-9+\/]{4})*(?:[A-Za-z0-9+\/]{2}==|[A-Za-z0-9+\/]{3}=)?$/
+  if (!base64Pattern.test(base64String)) {
+    throw new Error('Invalid base64 string')
+  }
+  const decoded = Buffer.from(base64String, 'base64').toString('utf-8')
+  return decoded
 }
 
 function safeDecodeFromHex(hexString) {
-  // code here
+  const hexPattern = /^[0-9A-Fa-f]+$/
+  if (!hexPattern.test(hexString)) {
+    throw new Error('Invalid hex string')
+  }
+  const decoded = Buffer.from(hexString, 'hex').toString('utf-8')
+  return decoded
 }
 
 // ! Приклад використання:
-// const safeBase64Decoded = safeDecodeFromBase64(base64Encoded)
-// console.log('Safe Base64 Decoded:', safeBase64Decoded)
-//
-// const safeHexDecoded = safeDecodeFromHex(hexEncoded)
-// console.log('Safe Hex Decoded:', safeHexDecoded)
+const safeBase64Decoded = safeDecodeFromBase64(base64Encoded)
+console.log('Safe Base64 Decoded:', safeBase64Decoded)
+
+const safeHexDecoded = safeDecodeFromHex(hexEncoded)
+console.log('Safe Hex Decoded:', safeHexDecoded)
 
 export {
   isDebugMode,
