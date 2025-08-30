@@ -30,7 +30,9 @@
  */
 
 function isDebugMode() {
-  // code here
+  const isDebug = process.env.NODE_ENV === 'development'
+  console.log('isDebugMode: ', isDebug)
+  return isDebug
 }
 
 /*
