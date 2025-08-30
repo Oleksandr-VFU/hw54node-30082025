@@ -71,34 +71,40 @@ function isDebugMode() {
 
 // Функції для кодування даних з довільною кількістю аргументів
 function encodeToBase64(...args) {
-  // code here
+  const combined = args.join(':')
+  const encoded = Buffer.from(combined).toString('base64')
+  return encoded
 }
 
 function encodeToHex(...args) {
-  // code here
+  const combined = args.join(':')
+  const encoded = Buffer.from(combined).toString('hex')
+  return encoded
 }
 
 // Функції для декодування даних
 function decodeFromBase64(base64String) {
-  // code here
+  const decoded = Buffer.from(base64String, 'base64').toString('utf-8')
+  return decoded
 }
 
 function decodeFromHex(hexString) {
-  // code here
+  const decoded = Buffer.from(hexString, 'hex').toString('utf-8')
+  return decoded
 }
 
 // ! Приклад використання:
-// const base64Encoded = encodeToBase64('john@email.com', '123', 'extraData')
-// console.log('Base64 Encoded:', base64Encoded)
-//
-// const hexEncoded = encodeToHex('john@email.com', '123', 'extraData')
-// console.log('Hex Encoded:', hexEncoded)
-//
-// const base64Decoded = decodeFromBase64(base64Encoded)
-// console.log('Base64 Decoded:', base64Decoded)
-//
-// const hexDecoded = decodeFromHex(hexEncoded)
-// console.log('Hex Decoded:', hexDecoded)
+const base64Encoded = encodeToBase64('john@email.com', '123', 'extraData')
+console.log('Base64 Encoded:', base64Encoded)
+
+const hexEncoded = encodeToHex('john@email.com', '123', 'extraData')
+console.log('Hex Encoded:', hexEncoded)
+
+const base64Decoded = decodeFromBase64(base64Encoded)
+console.log('Base64 Decoded:', base64Decoded)
+
+const hexDecoded = decodeFromHex(hexEncoded)
+console.log('Hex Decoded:', hexDecoded)
 
 /*
  *
